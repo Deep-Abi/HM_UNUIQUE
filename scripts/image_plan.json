@@ -1,0 +1,272 @@
+[
+ {
+  "base": "assets/images/about_us",
+  "stem": "01-project-requirements",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 304
+ },
+ {
+  "base": "assets/images/about_us",
+  "stem": "02-product-range",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 304
+ },
+ {
+  "base": "assets/images/about_us",
+  "stem": "03-product-inspection",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 304
+ },
+ {
+  "base": "assets/images/about_us",
+  "stem": "04-order-preparation",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 304
+ },
+ {
+  "base": "assets/images/about_us",
+  "stem": "industrial-logistics-park",
+  "nat": [
+   1672,
+   941
+  ],
+  "maxw": 574
+ },
+ {
+  "base": "assets/images/about_us",
+  "stem": "industrial-parts-packing",
+  "nat": [
+   1672,
+   941
+  ],
+  "maxw": 574
+ },
+ {
+  "base": "assets/images/common/footer",
+  "stem": "hm-unique-quote-banner-product-assortment",
+  "nat": [
+   1672,
+   941
+  ],
+  "maxw": 320
+ },
+ {
+  "base": "assets/images/home/explore_our_product_categories",
+  "stem": "electricals-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_our_product_categories",
+  "stem": "electronics-components-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_our_product_categories",
+  "stem": "hardwares-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_our_product_categories",
+  "stem": "industrial-commercial-equipment",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_our_product_categories",
+  "stem": "industrial-safety-packing-materials-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_safety_&_packing_supplies",
+  "stem": "packing_materials_accessories",
+  "nat": [
+   1536,
+   1024
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_safety_&_packing_supplies",
+  "stem": "personal_protective_equipment",
+  "nat": [
+   1536,
+   1024
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/explore_safety_&_packing_supplies",
+  "stem": "workplace_safety_signage",
+  "nat": [
+   1536,
+   1024
+  ],
+  "maxw": 358
+ },
+ {
+  "base": "assets/images/home/handpicked_products",
+  "stem": "electrical_supplies",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 345
+ },
+ {
+  "base": "assets/images/home/handpicked_products",
+  "stem": "electronics_components",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 345
+ },
+ {
+  "base": "assets/images/home/handpicked_products",
+  "stem": "hardware_tools",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 345
+ },
+ {
+  "base": "assets/images/home/handpicked_products",
+  "stem": "industrial_commercial_products",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 345
+ },
+ {
+  "base": "assets/images/home/handpicked_products",
+  "stem": "industrial_safety_packing_materials",
+  "nat": [
+   1254,
+   1254
+  ],
+  "maxw": 345
+ },
+ {
+  "base": "assets/images/products/catalogue",
+  "stem": "electricals",
+  "nat": [
+   1122,
+   1402
+  ],
+  "maxw": 200
+ },
+ {
+  "base": "assets/images/products/catalogue",
+  "stem": "electronics_components",
+  "nat": [
+   1122,
+   1402
+  ],
+  "maxw": 200
+ },
+ {
+  "base": "assets/images/products/catalogue",
+  "stem": "hardwares",
+  "nat": [
+   1122,
+   1402
+  ],
+  "maxw": 200
+ },
+ {
+  "base": "assets/images/products/catalogue",
+  "stem": "industrial_commercial",
+  "nat": [
+   1122,
+   1402
+  ],
+  "maxw": 200
+ },
+ {
+  "base": "assets/images/products/catalogue",
+  "stem": "safety_packing",
+  "nat": [
+   1122,
+   1402
+  ],
+  "maxw": 200
+ },
+ {
+  "base": "assets/images/products/hero",
+  "stem": "electricals-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 577
+ },
+ {
+  "base": "assets/images/products/hero",
+  "stem": "electronics-components-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 577
+ },
+ {
+  "base": "assets/images/products/hero",
+  "stem": "hardwares-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 577
+ },
+ {
+  "base": "assets/images/products/hero",
+  "stem": "industrial-commercial-equipment",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 577
+ },
+ {
+  "base": "assets/images/products/hero",
+  "stem": "industrial-safety-packing-materials-category",
+  "nat": [
+   700,
+   467
+  ],
+  "maxw": 577
+ }
+]

@@ -69,7 +69,7 @@ MAPS_QUERY_ENCODED = "No.271%2C%20Linghi%20Chetty%20Street%2C%20George%20Town%2C
 PAGES = [
     {
         "key": "home",
-        "title": "HM UNIQUE Technology Enterprises | Industrial Supplies in Chennai",
+        "title": "HM UNIQUE | Industrial Supplies in Chennai",
         "path": "index.html",
         "depth": 0,
         "breadcrumb": None,  # no breadcrumb on Home
@@ -82,8 +82,8 @@ PAGES = [
         "path": "pages/electricals.html",
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Electricals", None)],
-        "description": "Browse electrical product groups from HM UNIQUE in Chennai: wires &amp; cables, circuit protection, switches, distribution boards and lighting. Request a quote.",
-        "canonical": "/pages/electricals.html",
+        "description": "Browse electrical product groups from HM UNIQUE in Chennai: wires &amp; cables, circuit protection, switches, distribution boards, lighting. Request a quote.",
+        "canonical": "/pages/electricals",
     },
     {
         "key": "electronics",
@@ -91,8 +91,8 @@ PAGES = [
         "path": "pages/electronics.html",
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Electronics Components", None)],
-        "description": "Browse electronic component groups from HM UNIQUE in Chennai: resistors, capacitors, semiconductors, connectors, sensors and power supplies. Request a quote.",
-        "canonical": "/pages/electronics.html",
+        "description": "Browse electronic component groups from HM UNIQUE in Chennai: resistors, capacitors, semiconductors, connectors, sensors, power supplies. Request a quote.",
+        "canonical": "/pages/electronics",
     },
     {
         "key": "hardwares",
@@ -101,7 +101,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Hardware", None)],
         "description": "Browse hardware groups from HM UNIQUE in Chennai: fasteners, hand and power tools, cutting tools, plumbing fittings and measuring tools. Request a quote.",
-        "canonical": "/pages/hardwares.html",
+        "canonical": "/pages/hardwares",
     },
     {
         "key": "industrial",
@@ -110,7 +110,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Industrial &amp; Commercial Equipments", None)],
         "description": "Browse industrial and commercial equipment from HM UNIQUE in Chennai: pumps and motors, bearings, welding equipment, material handling and power backup.",
-        "canonical": "/pages/industrial-equipment.html",
+        "canonical": "/pages/industrial-equipment",
     },
     {
         "key": "safety-packing",
@@ -119,7 +119,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Industrial Safety &amp; Packing Materials", None)],
         "description": "Browse industrial safety and packing materials from HM UNIQUE in Chennai: protective equipment, signage, tapes, stretch film and cartons. Request a quote.",
-        "canonical": "/pages/industrial-safety-packing.html",
+        "canonical": "/pages/industrial-safety-packing",
     },
     {
         "key": "about",
@@ -127,8 +127,8 @@ PAGES = [
         "path": "pages/about.html",
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("About Us", None)],
-        "description": "About HM UNIQUE Technology Enterprises: established in 2019, located in George Town, Chennai, with five product categories for commercial and industrial buyers.",
-        "canonical": "/pages/about.html",
+        "description": "About HM UNIQUE Technology Enterprises: established in 2019 in George Town, Chennai, with five product categories for industrial and commercial buyers.",
+        "canonical": "/pages/about",
     },
     {
         "key": "contact",
@@ -137,7 +137,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Contact Us", None)],
         "description": "Contact HM UNIQUE Technology Enterprises at No.271, Linghi Chetty Street, George Town, Chennai. Call, email or send an enquiry.",
-        "canonical": "/pages/contact.html",
+        "canonical": "/pages/contact",
     },
     {
         "key": "download-centre",
@@ -146,7 +146,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Download Centre", None)],
         "description": "HM UNIQUE Download Centre: catalogue, company profile and datasheet documents. The files currently listed are drafts pending approval.",
-        "canonical": "/pages/download-centre.html",
+        "canonical": "/pages/download-centre",
     },
     {
         "key": "privacy",
@@ -155,7 +155,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Privacy Policy", None)],
         "description": "How HM UNIQUE Technology Enterprises uses the details you send through its enquiry and contact forms, and who to contact with privacy questions.",
-        "canonical": "/pages/privacy-policy.html",
+        "canonical": "/pages/privacy-policy",
     },
     {
         "key": "terms",
@@ -164,7 +164,7 @@ PAGES = [
         "depth": 1,
         "breadcrumb": [("Home", "../index.html"), ("Terms &amp; Conditions", None)],
         "description": "Simple terms for using the HM UNIQUE Technology Enterprises website: product information, enquiries, quotations and use of site content.",
-        "canonical": "/pages/terms-and-conditions.html",
+        "canonical": "/pages/terms-and-conditions",
     },
 ]
 
@@ -436,6 +436,7 @@ def build_footer(depth):
           <span class="site-logo__mark site-logo__mark--backed">
             {brand_icon_picture(depth, "lazy")}
           </span>
+          <span class="visually-hidden">HM UNIQUE home</span>
         </a>
         <p class="site-footer__about">HM UNIQUE Technology Enterprises supplies {CATEGORY_LIST_HTML} for commercial and industrial customers. Established in 2019.</p>
         {socials_block}
@@ -507,6 +508,7 @@ def fill_phones(html):
 def build_floating_actions():
     return fill_phones("""<div class="floating-actions floating-actions--right">
   <a class="floating-btn floating-btn--call" href="tel:{PHONE_TEL}" aria-label="Call HM UNIQUE">
+    <span class="visually-hidden">Call HM UNIQUE</span>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
   </a>
 </div>
@@ -755,7 +757,7 @@ CTA_IMAGE = {
     "stem": "hm-unique-quote-banner-product-assortment",
     "width": 1672,
     "height": 941,
-    "alt": "Circuit breaker, proximity sensor, brass fittings, safety helmet, cardboard carton and ball bearing arranged on a dark teal surface.",
+    "alt": "Circuit breaker, sensor, brass fittings, helmet, carton and bearing on a dark teal surface.",
 }
 
 
@@ -820,7 +822,7 @@ def chennai_branch_figure(depth):
 # Alt text describes only what is visible; nothing says the parts or people belong to HM UNIQUE.
 WHO_WE_ARE_IMAGES = [
     ("01-project-requirements", "Hands holding a stainless steel threaded fitting beside a technical drawing of the same part."),
-    ("02-product-range", "Metal shelving unit holding a coil of blue cable, terminal blocks, a circuit breaker, brass fittings and a ball bearing."),
+    ("02-product-range", "Metal shelving holding blue cable, terminal blocks, a circuit breaker, brass fittings and a bearing."),
     ("03-product-inspection", "Gloved hands measuring a round metal flange with a vernier caliper."),
     ("04-order-preparation", "Hands sealing a cardboard carton with a tape dispenser."),
 ]
@@ -830,8 +832,8 @@ WHO_WE_ARE_IMAGE_SIZE = 1254
 # About > Our Vision / Our Mission: one 16:9 photo (1672 x 941) at the top of each card, files kept
 # in assets/images/about_us/. Alt text describes only what is visible.
 VISION_MISSION_IMAGES = {
-    "vision": ("industrial-logistics-park", "Aerial view of large modern warehouse buildings with loading bays, trucks and landscaped roads at sunset."),
-    "mission": ("industrial-parts-packing", "Worker in a dark blue uniform handling a clear bag containing a metal component, with more bagged parts in storage bins."),
+    "vision": ("industrial-logistics-park", "Aerial view of modern warehouse buildings with loading bays and trucks at sunset."),
+    "mission": ("industrial-parts-packing", "Worker in a dark blue uniform handling a bagged metal part, with more bagged parts in bins."),
 }
 
 
@@ -895,7 +897,7 @@ def build_home_main():
             "img_h": 916,
             "loading": "eager",
             "fetchpriority": ' fetchpriority="high"',
-            "alt": "Collection of HM UNIQUE electrical products including a distribution panel, MCBs, cable reels, switches, sockets and an LED flood light",
+            "alt": "Electrical products: distribution panel, MCBs, cable reels, switches, sockets and LED flood light.",
             "eyebrow": "HM UNIQUE Technology Enterprises",
             "title_tag": "h1",
             "title_html": '<span class="text-accent">Electricals</span>',
@@ -915,7 +917,7 @@ def build_home_main():
             "img_h": 916,
             "loading": "lazy",
             "fetchpriority": "",
-            "alt": "Collection of electronics tools and equipment including a soldering station, hot-air rework tool, digital multimeter, solder reel, screwdriver bit set, tweezers, pliers and crimpers",
+            "alt": "Electronics tools: soldering station, hot-air rework tool, multimeter, tweezers and pliers.",
             "eyebrow": "Smart Electronics. Practical Solutions.",
             "title_html": '<span class="text-accent">Electronics Components</span>',
             "desc": "Electronic components, test instruments and tools for automation, control and industrial applications.",
@@ -934,7 +936,7 @@ def build_home_main():
             "img_h": 941,
             "loading": "lazy",
             "fetchpriority": "",
-            "alt": "Collection of HM UNIQUE hardware and tools including a cordless drill, circular saw, angle grinder, toolbox, wrenches, pliers and screwdrivers",
+            "alt": "Hardware and tools: cordless drill, circular saw, angle grinder, toolbox, wrenches and pliers.",
             "eyebrow": "Built for Every Project.",
             "title_html": 'Tools &amp; <span class="text-accent">Hardware</span>',
             "desc": "Hand tools, power tools, fasteners and hardware for professional and industrial applications.",
@@ -959,7 +961,7 @@ def build_home_main():
             "img_h": 941,
             "loading": "lazy",
             "fetchpriority": "",
-            "alt": "Collection of HM UNIQUE industrial equipment including an electric motor, pump, control panel, variable frequency drives, safety gear and cabling",
+            "alt": "Industrial equipment: electric motor, pump, control panel, variable frequency drives and cabling.",
             "eyebrow": "INDUSTRIAL &amp; COMMERCIAL EQUIPMENTS",
             "title_html": 'Industrial &amp; <span class="text-accent">Commercial Equipments</span>',
             "desc": "Explore our industrial and commercial equipment range and contact us to discuss your requirements.",
@@ -991,7 +993,7 @@ def build_home_main():
             "img_h": 916,
             "loading": "lazy",
             "fetchpriority": "",
-            "alt": "Collection of safety and packing supplies including a yellow hard hat, hi-visibility vest, ear defenders, safety goggles, work gloves, safety boots, cardboard boxes, stretch film, bubble wrap, packing tape and strapping",
+            "alt": "Safety and packing supplies: hard hat, hi-vis vest, goggles, gloves, boots, cartons, stretch film.",
             "eyebrow": "INDUSTRIAL SAFETY &amp; PACKING MATERIALS",
             "title_html": 'Industrial Safety &amp; <span class="text-accent">Packing Materials</span>',
             "desc": "Explore safety and packing supplies for industrial and commercial requirements. Contact us to discuss your needs.",
@@ -1201,19 +1203,19 @@ def build_home_main():
     HP_DIR = "assets/images/home/handpicked_products"
     products = [
         ("Electrical Supplies", "Wires, circuit protection, switches and lighting supplies.",
-         "electrical_supplies", "Coil of teal electrical wire, a single-pole circuit breaker, a white switch and socket plate and a round LED downlight on a white platform.",
+         "electrical_supplies", "Teal electrical wire coil, circuit breaker, switch and socket plate and round LED downlight.",
          "pages/electricals.html"),
         ("Electronics Components", "Relays, capacitors, resistors and terminal blocks.",
          "electronics_components", "Clear relay, two black capacitors, three resistors and a green terminal block on a white platform.",
          "pages/electronics.html"),
         ("Hardware Tools", "Hand tools for installation, maintenance and workshop tasks.",
-         "hardware_tools", "Hammer, adjustable spanner, pliers, flat screwdriver and a yellow measuring tape arranged on a white surface.",
+         "hardware_tools", "Hammer, adjustable spanner, pliers, flat screwdriver and a yellow measuring tape on a white surface.",
          "pages/hardwares.html"),
         ("Industrial &amp; Commercial Products", "Valves, bearings, couplings, pneumatic components and gauges.",
-         "industrial_commercial_products", "Brass valve with a teal handle, ball bearings, a shaft coupling, a teal-ended pneumatic cylinder and a navy-and-yellow pressure gauge.",
+         "industrial_commercial_products", "Brass valve, ball bearings, shaft coupling, pneumatic cylinder and a navy-and-yellow pressure gauge.",
          "pages/industrial-equipment.html"),
         ("Industrial Safety &amp; Packing Supplies", "Protective equipment and materials for workplace safety and packing.",
-         "industrial_safety_packing_materials", "Yellow safety helmet, work gloves, clear safety goggles, brown packing tape and a roll of stretch film.",
+         "industrial_safety_packing_materials", "Yellow safety helmet, work gloves, safety goggles, packing tape and a roll of stretch film.",
          "pages/industrial-safety-packing.html"),
     ]
 
@@ -1275,11 +1277,11 @@ def build_home_main():
     SP_DIR = "assets/images/home/explore_safety_&amp;_packing_supplies"
     safety_packing_groups = [
         ("helmet-safety", "Personal Protective Equipment", "Helmets, gloves, safety eyewear, footwear and reflective workwear.", "pages/industrial-safety-packing.html#hand-body-protection",
-         "personal_protective_equipment", "Yellow safety helmet, grey work gloves, clear safety glasses, black safety shoes and a reflective hi-vis vest."),
+         "personal_protective_equipment", "Yellow safety helmet, grey work gloves, safety glasses, black safety shoes and a hi-vis vest."),
         ("triangle-exclamation", "Workplace Safety &amp; Signage", "Cones, caution signs, barrier tapes and reflective bollards.", "pages/industrial-safety-packing.html#workplace-safety-signage-fire-safety",
-         "workplace_safety_signage", "Orange traffic cone, yellow folding caution sign, black-and-yellow striped barrier tape and a yellow bollard."),
+         "workplace_safety_signage", "Orange traffic cone, yellow folding caution sign, striped barrier tape and a yellow bollard."),
         ("boxes-stacked", "Packing Materials &amp; Accessories", "Packing tapes, stretch film, bubble wrap, cartons and strapping supplies.", "pages/industrial-safety-packing.html#cartons-strapping-packing-accessories",
-         "packing_materials_accessories", "Cardboard carton, roll of stretch film, bubble wrap, brown packing tape, green packing strap and metal buckles."),
+         "packing_materials_accessories", "Cardboard carton, stretch film roll, bubble wrap, packing tape, green strap and metal buckles."),
     ]
 
     def safety_packing_picture(stem, alt):
@@ -3209,6 +3211,7 @@ def write_notfound():
             parts.append(cand if cand.startswith(("http:", "https:", "/")) else "/" + cand)
         return 'srcset="' + ", ".join(parts) + '"'
     html = _re.sub(r'srcset="([^"]*)"', _srcset, html)
+    html = clean_urls(html)
     out_path = os.path.join(ROOT, "404.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
@@ -3415,11 +3418,46 @@ def build_page(page):
     return html
 
 
+# ---------------------------------------------------------------------
+# Clean URLs (Batch 37). Cloudflare Pages answers /x.html with a 308 redirect to /x and serves the
+# same page at /x (verified live 2026-12-08), so the final, indexable URLs have no ".html". Files are
+# still written as .html; every internal href, canonical, og:url, JSON-LD URL and sitemap entry is
+# emitted in the clean form so none of them points at a redirect.
+# ---------------------------------------------------------------------
+import re as _re_clean
+
+
+def clean_href(h):
+    """pages/about.html -> pages/about ; ../index.html -> ../ ; index.html -> ./ ; keeps #fragment/?query.
+    External (scheme:), protocol-relative, fragment-only and non-.html values are returned unchanged."""
+    if _re_clean.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//|#)", h):
+        return h
+    m = _re_clean.match(r"^([^?#]*)([?#].*)?$", h)
+    path, tail = m.group(1), m.group(2) or ""
+    if path.endswith("index.html"):
+        path = path[: -len("index.html")] or "./"
+    elif path.endswith(".html"):
+        path = path[:-5]
+    else:
+        return h
+    path = _re_clean.sub(r"^/(?:\.\./)+", "/", path)
+    path = _re_clean.sub(r"^/\./", "/", path)
+    return path + tail
+
+
+def clean_urls(html):
+    html = _re_clean.sub(r'(\shref=")([^"]*)(")', lambda m: m.group(1) + clean_href(m.group(2)) + m.group(3), html)
+    leftovers = _re_clean.findall(_re_clean.escape(SITE_URL) + r"[^\"'\s<>]*\.html", html)
+    assert not leftovers, f"absolute .html URL left in output: {leftovers[:3]}"
+    return html
+
+
+
 def write_page(page):
     out_path = os.path.join(ROOT, page["path"])
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write(build_page(page))
+        f.write(clean_urls(build_page(page)))
     print(f"Wrote {out_path}")
 
 

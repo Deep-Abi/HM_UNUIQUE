@@ -2,7 +2,7 @@
   "name": "HM UNIQUE",
   "short_name": "HM UNIQUE",
   "description": "Electricals, Electronics Components, Hardware, Industrial & Commercial Equipments and Industrial Safety & Packing Materials.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
