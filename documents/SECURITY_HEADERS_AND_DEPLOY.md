@@ -57,8 +57,8 @@ Project > Settings > Builds & deployments (Pages project that serves www.hmuniqu
 The build only copies files; it does not run Python or Node. `build_pages.py` is a developer step: run it locally and commit the regenerated HTML (it is not run by Cloudflare).
 If you prefer to keep your existing command, append `&& cp _headers dist/_headers` instead (not recommended: it cannot exclude backend/ and documents/).
 
-What `scripts/build-dist.sh` puts in `dist/` (verified 2026-12-08 by running it): `index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest`, `browserconfig.xml`, `_headers`, and the folders `assets`, `css`, `js`, `pages` (1,158 files). It deletes `README.txt` and `.gitkeep` placeholders. It deliberately does NOT copy `backend/` (Worker source), `documents/`, `scripts/`, `build_pages.py`, `product_data.py`, `product_images.py`, `.git*`, `.claude`, `.vscode`, `LICENSE`, `README.md`. `dist/` is in `.gitignore`.
-Note: `assets/logo/` still holds large unreferenced logo originals (about 5.4 MB); they are published but not linked.
+What `scripts/build-dist.sh` puts in `dist/` (verified 2026-12-08 by running it): `index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `site.webmanifest`, `browserconfig.xml`, `_headers`, and the folders `assets`, `css`, `js`, `pages` (1,143 files after Batch 38). It deletes `README.txt` and `.gitkeep` placeholders. It deliberately does NOT copy `backend/` (Worker source), `documents/`, `scripts/`, `build_pages.py`, `product_data.py`, `product_images.py`, `.git*`, `.claude`, `.vscode`, `LICENSE`, `README.md`. `dist/` is in `.gitignore`.
+Note: the supplied logo/icon master artwork (`assets/logo/icon/`, `assets/logo/logo/`, about 5 MB, not referenced by any page) stays in the repository for regeneration but `build-dist.sh` no longer publishes it (Batch 38). `assets/logo/web/` (the derivatives the site uses) is published.
 
 Verify after deploy: `https://www.hmunique.com/_headers` should 404 (it is consumed, not served) while response headers on `/` include `strict-transport-security`, `x-frame-options`, `content-security-policy-report-only`.
 

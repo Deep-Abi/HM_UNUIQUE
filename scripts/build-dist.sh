@@ -16,6 +16,9 @@ for d in assets css js pages; do
 done
 # internal notes / placeholders inside dist are not part of the website
 find dist \( -name README.txt -o -name .gitkeep \) -type f -delete
+# supplied logo/icon master artwork (not referenced by any page; the site uses assets/logo/web/ derivatives).
+# Masters stay in the repository for future regeneration but are not published.
+rm -rf dist/assets/logo/icon dist/assets/logo/logo
 # fail the build rather than silently deploying without the headers file
 test -f dist/_headers && test -f dist/index.html && test -f dist/404.html
 echo "dist ready: $(find dist -type f | wc -l) files"
