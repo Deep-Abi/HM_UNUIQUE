@@ -518,3 +518,30 @@
   );
   pointer-events: none;
 }
+
+
+/* Compact intro band under the hero (Batch 39): one permanent H1 plus a one-line
+   supply summary. Tighter than a standard .section so it does not push the
+   categories down; the hero carousel is untouched. */
+.home-intro {
+  padding-block: var(--space-5);
+}
+.home-intro .section-heading {
+  max-width: 60rem;
+  margin-bottom: 0;
+}
+.home-intro .section-heading__title {
+  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem);
+  line-height: 1.2;
+}
+.home-intro .section-heading__subtitle {
+  margin-top: var(--space-2);
+  max-width: 46rem;
+  margin-inline: auto;
+  font-size: var(--fs-body-sm);
+}
+@media (min-width: 1024px) {
+  .home-intro {
+    padding-block: var(--space-6);
+  }
+}

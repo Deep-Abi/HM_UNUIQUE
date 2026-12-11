@@ -61,15 +61,20 @@
    IntersectionObserver — element gets .is-visible added when it
    enters the viewport)
    --------------------------------------------------------------------- */
-[data-animate] {
+/* Content is visible by default (no JavaScript, failed initialisation, reduced motion).
+   animations.js adds .is-pending only to below-the-fold [data-animate] elements after the
+   IntersectionObserver is set up; .is-visible then reveals them. */
+[data-animate].is-pending {
   opacity: 0;
 }
 
 [data-animate="fade-up"] {
-  transform: translateY(16px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
-[data-animate="fade-up"].is-visible {
+[data-animate="fade-up"].is-pending {
+  transform: translateY(16px);
+}
+[data-animate="fade-up"].is-pending.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -77,17 +82,26 @@
 [data-animate="fade"] {
   transition: opacity var(--transition-slow);
 }
-[data-animate="fade"].is-visible {
+[data-animate="fade"].is-pending.is-visible {
   opacity: 1;
 }
 
 [data-animate="scale"] {
-  transform: scale(0.96);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
-[data-animate="scale"].is-visible {
+[data-animate="scale"].is-pending {
+  transform: scale(0.96);
+}
+[data-animate="scale"].is-pending.is-visible {
   opacity: 1;
   transform: scale(1);
+}
+
+@media print {
+  [data-animate].is-pending {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------------------------------------------------------------------

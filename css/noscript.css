@@ -1,0 +1,14 @@
+/* Loaded only inside <noscript> on the category pages (see build_head in build_pages.py).
+   Without JavaScript the product-group tabs cannot switch panels, so the strip is hidden and
+   every product group is shown one after another (each has its own heading). */
+section[aria-label="Sub-categories"] {
+  display: none;
+}
+
+.catalog-panel[hidden] {
+  display: block;
+}
+
+.catalog-panel + .catalog-panel {
+  margin-top: var(--space-10, 3rem);
+}

@@ -69,7 +69,7 @@ MAPS_QUERY_ENCODED = "No.271%2C%20Linghi%20Chetty%20Street%2C%20George%20Town%2C
 PAGES = [
     {
         "key": "home",
-        "title": "HM UNIQUE | Industrial Supplies in Chennai",
+        "title": "HM UNIQUE | Electrical, Hardware &amp; Industrial Supplies in Chennai",
         "path": "index.html",
         "depth": 0,
         "breadcrumb": None,  # no breadcrumb on Home
@@ -147,6 +147,11 @@ PAGES = [
         "breadcrumb": [("Home", "../index.html"), ("Download Centre", None)],
         "description": "HM UNIQUE Download Centre: catalogue, company profile and datasheet documents. The files currently listed are drafts pending approval.",
         "canonical": "/pages/download-centre",
+        # DRAFT: the listed PDFs are placeholders pending approval (the page says so). While that is
+        # true the HTML page is noindex,follow and left out of sitemap.xml. When approved documents are
+        # published: delete this line and regenerate (restores indexing and the sitemap entry).
+        # See documents/SEO_BATCH39_NOTES.md. robots.txt must NOT block the page (crawlers must read noindex).
+        "robots_noindex": True,
     },
     {
         "key": "privacy",
@@ -513,7 +518,7 @@ def build_floating_actions():
   </a>
 </div>
 <button type="button" class="scroll-top-btn" data-scroll-top aria-label="Scroll to top">
-  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>
 </button>""")
 
 
@@ -899,7 +904,6 @@ def build_home_main():
             "fetchpriority": ' fetchpriority="high"',
             "alt": "Electrical products: distribution panel, MCBs, cable reels, switches, sockets and LED flood light.",
             "eyebrow": "HM UNIQUE Technology Enterprises",
-            "title_tag": "h1",
             "title_html": '<span class="text-accent">Electricals</span>',
             "desc": "Supplying electrical products for residential, commercial and industrial applications.",
             "badges": [
@@ -1406,8 +1410,22 @@ def build_home_main():
       </div>
     </section>"""
 
+    # Permanent, visible H1 + introductory copy (Batch 39). It sits directly under the hero so the
+    # carousel's category headings (all <h2>) stay separate from the page's single H1. Wording uses
+    # only confirmed facts: business name, George Town (Chennai) location and the five categories.
+    intro_html = """    <section class="section section--surface home-intro" aria-labelledby="home-intro-heading">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <span class="eyebrow">HM UNIQUE Technology Enterprises &middot; George Town, Chennai</span>
+          <h1 class="section-heading__title" id="home-intro-heading">Electrical, Hardware &amp; <span class="text-accent">Industrial Supplies in Chennai</span></h1>
+          <p class="section-heading__subtitle">Supplying electricals, electronic components, tools &amp; hardware, industrial &amp; commercial equipments and industrial safety &amp; packing materials.</p>
+        </div>
+      </div>
+    </section>"""
+
     return "\n\n".join([
         hero_html,
+        intro_html,
         categories_html,
         featured_html,
         safety_packing_html,
@@ -2062,7 +2080,7 @@ def build_category_main(cat_key):
     dynamic = cat_key in DYNAMIC_CATALOG_KEYS
     if dynamic:
         tabs_html = "\n".join(
-            f"""          <button type="button" class="category-tabs__item{' is-active' if i == 0 else ''}" data-category="{key}"{' aria-current="true"' if i == 0 else ''}>
+            f"""          <button type="button" class="category-tabs__item{' is-active' if i == 0 else ''}" data-category="{key}" aria-controls="{key}"{' aria-current="true"' if i == 0 else ''}>
             <i class="fa-solid {icon}" aria-hidden="true"></i>
             <span>{label}</span>
           </button>"""
@@ -2122,15 +2140,35 @@ def build_category_main(cat_key):
         else f'<div class="grid grid--3">\n{product_cards_html}\n        </div>'
     )
     if dynamic:
-        # Server-side copy of the first sub-category's nine cards (the catalogue script
-        # re-renders the same markup for whichever sub-category is active). Both come from
-        # product_data.py.
-        _first = PRODUCT_DATA[cat_key][0]
+        # Every product group is rendered into the initial HTML as its own panel (7 groups x 9 cards),
+        # from product_data.py, mirroring renderProductCard in the catalogue scripts. The first panel is
+        # visible; the others carry `hidden` so they are not shown, not announced and not image-loaded
+        # until their tab is chosen. With JavaScript unavailable, css/noscript.css (linked inside
+        # <noscript>) shows every panel in turn. The panel id equals the group key, so /pages/x#<key>
+        # reaches the group natively without JS; with JS the catalogue script switches panels.
         _page = DYNAMIC_CATALOGS[cat_key]["script"].replace("-catalog.js", "")
-        grid_open = '<div class="grid grid--3" data-catalog-grid>\n' + "\n".join(
-            product_card_html(_page, _first, n) for n in range(PRODUCT_CARDS_PER_GROUP)
-        ) + "\n        </div>"
-    products_section = f"""    <section class="section section--surface" aria-labelledby="popular-heading" data-float-avoid=".section-heading__title, .section-heading__subtitle, .product-card__title, .product-card__desc, .card__specs li">
+        _panels = []
+        for _gi, _g in enumerate(PRODUCT_DATA[cat_key]):
+            _cards = "\n".join(product_card_html(_page, _g, n) for n in range(PRODUCT_CARDS_PER_GROUP))
+            _panels.append(f"""        <div class="catalog-panel" id="{_g['key']}" data-catalog-panel="{_g['key']}" role="region" aria-labelledby="{_g['key']}-heading"{'' if _gi == 0 else ' hidden'}>
+          <div class="section-heading section-heading--center">
+            <h2 class="section-heading__title" id="{_g['key']}-heading">{_esc(_g['label'])}</h2>
+            <p class="section-heading__subtitle">{_esc(_g['intro'])}</p>
+          </div>
+          <div class="grid grid--3" data-catalog-grid>
+{_cards}
+          </div>
+        </div>""")
+        grid_open = "\n".join(_panels)
+        assert len(_panels) == len(DYNAMIC_CATALOGS[cat_key]["tabs"]), cat_key
+    if dynamic:
+        products_section = f"""    <section class="section section--surface" aria-label="{cat['h1']} product groups" data-float-avoid=".section-heading__title, .section-heading__subtitle, .product-card__title, .product-card__desc, .card__specs li">
+      <div class="container">
+{grid_open}
+      </div>
+    </section>"""
+    else:
+      products_section = f"""    <section class="section section--surface" aria-labelledby="popular-heading" data-float-avoid=".section-heading__title, .section-heading__subtitle, .product-card__title, .product-card__desc, .card__specs li">
       <div class="container">
         <div class="section-heading section-heading--center">
           <h2 class="section-heading__title" id="popular-heading"{heading_attr}>{popular_heading}</h2>
@@ -3031,16 +3069,17 @@ def build_schema_scripts(page, depth):
         blocks.append(breadcrumb_schema)
 
     if page["key"] in PRODUCT_DATA:
-        # Product JSON-LD mirrors the nine cards rendered in the initial HTML.
+        # Product JSON-LD mirrors every product card rendered in the initial HTML (all groups).
         _cat = CATEGORIES[page["key"]]["h1"].replace("&amp;", "&")
-        for pr in PRODUCT_DATA[page["key"]][0]["products"]:
-            blocks.append(json.dumps({
-                "@context": "https://schema.org",
-                "@type": "Product",
-                "name": pr["name"],
-                "description": pr["description"],
-                "category": _cat,
-            }, indent=2, ensure_ascii=False))
+        for _grp in PRODUCT_DATA[page["key"]]:
+            for pr in _grp["products"]:
+                blocks.append(json.dumps({
+                    "@context": "https://schema.org",
+                    "@type": "Product",
+                    "name": pr["name"],
+                    "description": pr["description"],
+                    "category": _cat,
+                }, indent=2, ensure_ascii=False))
     elif page["key"] in CATEGORIES:
         for product_data in build_product_schema(CATEGORIES[page["key"]]):
             blocks.append(json.dumps(product_data, indent=2))
@@ -3079,6 +3118,9 @@ def build_head(page, depth):
     if page.get("noindex"):
         css_files.pop()  # the 404 page has no page-specific stylesheet
     links = "\n  ".join(f'<link rel="stylesheet" href="{rel(f, depth)}" />' for f in css_files)
+    if page["key"] in DYNAMIC_CATALOG_KEYS:
+        # No-JS: show every product group (panels are `hidden` until the catalogue script runs).
+        links += f'\n  <noscript><link rel="stylesheet" href="{rel("css/noscript.css", depth)}" /></noscript>'
 
     canonical_url = SITE_URL + page["canonical"]
     og_image = f"{SITE_URL}/assets/common/og-default.jpg"
@@ -3088,6 +3130,8 @@ def build_head(page, depth):
     browserconfig_href = rel("browserconfig.xml", depth)
 
     noindex = page.get("noindex", False)
+    # robots_noindex: keep the page (canonical, og:url, page CSS) but ask search engines not to index it.
+    robots_meta = '\n  <meta name="robots" content="noindex, follow" />' if page.get("robots_noindex") else ""
     schema_scripts = "" if noindex else build_schema_scripts(page, depth)
     verification_meta = (
         f'\n  <meta name="google-site-verification" content="{SEARCH_CONSOLE_VERIFICATION}" />'
@@ -3098,7 +3142,7 @@ def build_head(page, depth):
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{page['title']}</title>
   <meta name="description" content="{page['description']}" />
-  {('<meta name="robots" content="noindex, follow" />' if noindex else f'<link rel="canonical" href="{canonical_url}" />')}{verification_meta}
+  {('<meta name="robots" content="noindex, follow" />' if noindex else f'<link rel="canonical" href="{canonical_url}" />')}{robots_meta}{verification_meta}
 
   <!-- Favicon package -->
   <link rel="icon" href="{favicon_dir}/favicon.ico" sizes="any" />
@@ -3467,7 +3511,11 @@ def build_sitemap():
     the pages are regenerated together, so a build date would not reflect real content changes
     (and would make regeneration non-reproducible). changefreq/priority are ignored by search
     engines and are omitted too."""
-    urls = "\n".join(f"  <url>\n    <loc>{SITE_URL}{p['canonical']}</loc>\n  </url>" for p in PAGES)
+    urls = "\n".join(
+        f"  <url>\n    <loc>{SITE_URL}{p['canonical']}</loc>\n  </url>"
+        for p in PAGES
+        if not p.get("robots_noindex")  # draft pages (Download Centre) stay out of the sitemap
+    )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

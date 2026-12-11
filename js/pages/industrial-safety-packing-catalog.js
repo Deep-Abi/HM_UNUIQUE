@@ -865,18 +865,42 @@ function renderCategory(categoryKey, els) {
   const category = CATALOG[categoryKey];
   if (!category) return;
 
-  els.heading.innerHTML = category.heading;
-  els.description.innerHTML = category.description;
-  els.grid.innerHTML = renderCardGrid(categoryKey, category);
+  const plainLabel = category.label.replace(/&amp;/g, "&");
+
+  // Every group is already in the page as a [data-catalog-panel]; showing one means un-hiding it
+  // and hiding the rest (the `hidden` attribute also removes the others from assistive tech).
+  els.panels.forEach((panel) => {
+    panel.hidden = panel.dataset.catalogPanel !== categoryKey;
+  });
+  // Safety net only: a panel that somehow has no cards is filled from CATALOG.
+  const activePanel = els.panels.find((panel) => !panel.hidden);
+  const activeGrid = activePanel && activePanel.querySelector("[data-catalog-grid]");
+  if (activeGrid && activeGrid.children.length === 0) {
+    activeGrid.innerHTML = renderCardGrid(categoryKey, category);
+  }
 
   if (els.inlineTitle) {
-    els.inlineTitle.innerHTML = `Looking for ${category.label}?`;
+    els.inlineTitle.textContent = `Looking for more ${plainLabel} products?`;
+  }
+  if (els.catalogueHeading) {
+    els.catalogueHeading.innerHTML = `Download Complete<br />${category.label} Catalogue`;
+  }
+  if (els.cataloguePdf) {
+    els.cataloguePdf.setAttribute("href", catalogueHrefFor(categoryKey));
   }
 }
 
+/**
+ * Fade-out → switch panel → fade-in transition, matching the site's
+ * existing lightweight animation vocabulary (CSS opacity transition,
+ * no animation library). The swap happens after the fade-out completes
+ * so it is never visible. Only the dynamic product-section elements
+ * transition — the rest of the page never animates.
+ */
 function transitionToCategory(categoryKey, els) {
   const FADE_MS = 180;
-  const fadeTargets = [els.grid, els.heading, els.description, els.inlineTitle].filter(Boolean);
+  const outgoing = els.panels.find((panel) => !panel.hidden);
+  const fadeTargets = [outgoing, els.inlineTitle, els.catalogueHeading].filter(Boolean);
 
   fadeTargets.forEach((el) => {
     el.style.transition = `opacity ${FADE_MS}ms ease`;
@@ -885,9 +909,17 @@ function transitionToCategory(categoryKey, els) {
 
   window.setTimeout(() => {
     renderCategory(categoryKey, els);
+    const incoming = els.panels.find((panel) => !panel.hidden);
+    if (incoming && incoming !== outgoing) {
+      incoming.style.transition = "none";
+      incoming.style.opacity = "0";
+      void incoming.offsetWidth; // flush so the fade-in starts from 0
+      incoming.style.transition = `opacity ${FADE_MS}ms ease`;
+    }
     fadeTargets.forEach((el) => {
       el.style.opacity = "1";
     });
+    if (incoming) incoming.style.opacity = "1";
   }, FADE_MS);
 }
 
@@ -908,14 +940,12 @@ function initQuotePrefill(getActiveCategoryLabel) {
 
 function initSafetyPackingCatalog() {
   const tabsEl = document.querySelector("[data-catalog-tabs]");
-  const heading = document.querySelector("[data-catalog-heading]");
-  const description = document.querySelector("[data-catalog-description]");
-  const grid = document.querySelector("[data-catalog-grid]");
+  const panels = Array.from(document.querySelectorAll("[data-catalog-panel]"));
   const inlineTitle = document.querySelector("[data-catalog-inline-title]");
 
-  if (!tabsEl || !heading || !description || !grid) return;
+  if (!tabsEl || panels.length === 0) return;
 
-  const els = { heading, description, grid, inlineTitle };
+  const els = { panels, inlineTitle };
   let activeCategory = tabsEl.querySelector(".category-tabs__item.is-active")?.dataset.category
     || Object.keys(CATALOG)[0];
 
